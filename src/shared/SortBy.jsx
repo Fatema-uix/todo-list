@@ -8,7 +8,7 @@ function SortBy({sortBy, sortDirection, onSortByChange, onSortDirectionChange}) 
                 value={sortBy}
                 onChange={(e) => onSortByChange(e.target.value)}
             >
-                <option value="created_at">Created At</option>
+                <option value="createdAt">Created At</option>
                 <option value="title">Title</option>
             </select>
 
