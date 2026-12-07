@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useAuth } from '../contexts/useAuth.js';
 
-function Logon({ onSetEmail, onSetToken }) {
+function Logon() {
+  const { login } = useAuth();
  const [email, setEmail] = useState('');
 const [password, setPassword] = useState('');
 const [authError, setAuthError] = useState('');
@@ -24,12 +26,11 @@ async function handleSubmit(event) {
     const data = await response.json();
 
     if (response.status === 200 && data.email && data.csrfToken) {
-      onSetEmail(data.email);
-      onSetToken(data.csrfToken);
+     login(data.email, data.csrfToken);
     } else {
       setAuthError(data.message || 'Unable to log in. Please try again.');
     }
-  } catch (error) {
+  } catch {
     setAuthError('Login failed. Please try again.');
   } finally {
     setIsLoggingOn(false);

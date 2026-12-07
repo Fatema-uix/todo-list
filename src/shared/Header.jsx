@@ -1,18 +1,16 @@
+import { useAuth } from '../contexts/useAuth.js';
 
-function Header({ token, onSetToken, onSetEmail })  {
+function Header() {
+  const { token, logout } = useAuth();
+
   return (
     <header>
       <h1>Todo List</h1>
       {token && (
-  <button
-    onClick={() => {
-      onSetToken('');
-      onSetEmail('');
-    }}
-  >
-    Log Out
-  </button>
-)}
+        <button onClick={logout}>
+          Log Out
+        </button>
+      )}
     </header>
   );
 }
