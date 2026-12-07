@@ -14,21 +14,10 @@ async function handleSubmit(event) {
   setAuthError('');
 
   try {
-    const response = await fetch('/api/users/logon', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      body: JSON.stringify({ email, password }),
-    });
+    const result = await login(email, password);
 
-    const data = await response.json();
-
-    if (response.status === 200 && data.email && data.csrfToken) {
-     login(data.email, data.csrfToken);
-    } else {
-      setAuthError(data.message || 'Unable to log in. Please try again.');
+    if (!result.success) {
+      setAuthError(result.error);
     }
   } catch {
     setAuthError('Login failed. Please try again.');
@@ -36,6 +25,7 @@ async function handleSubmit(event) {
     setIsLoggingOn(false);
   }
 }
+
     return (
     <div>
   {authError && <p role="alert">{authError}</p>}

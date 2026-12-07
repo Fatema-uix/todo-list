@@ -12,6 +12,7 @@ export const initialTodoState = {
 export const TODO_ACTIONS = {
     FETCH_START: 'FETCH_START',
     FETCH_SUCCESS: 'FETCH_SUCCESS',
+    FETCH_ERROR: 'FETCH_ERROR',
     FETCH_FILTER_ERROR: 'FETCH_FILTER_ERROR',
     ADD_TODO: 'ADD_TODO',
     ADD_TODO_SUCCESS: 'ADD_TODO_SUCCESS',
@@ -52,7 +53,7 @@ export function todoReducer(state, action) {
             return {
                 ...state,
                 isTodoListLoading: false,
-                filtererror: action.payload,
+                error: action.payload,
             };  
 
         case TODO_ACTIONS.ADD_TODO:
@@ -162,7 +163,7 @@ export function todoReducer(state, action) {
       };
 
     default:
-            return state;
+    throw new Error(`Unknown action type: ${action.type}`);
     }
 }
 
