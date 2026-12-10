@@ -1,21 +1,49 @@
-import { useMemo } from 'react';
-import TodoListItem from './TodoListItem.jsx';
 
-function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion }) {
-    const filteredTodoList = useMemo(() => {
-  
-  return {
-    version: dataVersion,
-    todos: todoList.filter((todo) => todo.isCompleted === false),
-  };
-}, [todoList, dataVersion]);
+import { useMemo } from 'react'
+import TodoListItem from './TodoListItem.jsx'
 
- return filteredTodoList.todos.length === 0 ? (
-    <p>Add todo above to get started</p>
-  ) : (
+function TodoList({
+  todoList,
+  onCompleteTodo,
+  onUpdateTodo,
+  dataVersion,
+  statusFilter = 'all',
+}) {
+  const filteredTodoList = useMemo(() => {
+    let filteredTodos = todoList
+
+    if (statusFilter === 'active') {
+      filteredTodos = todoList.filter(
+        (todo) => !todo.isCompleted
+      )
+    } else if (statusFilter === 'completed') {
+      filteredTodos = todoList.filter(
+        (todo) => todo.isCompleted
+      )
+    }
+
+    return {
+      version: dataVersion,
+      todos: filteredTodos,
+    }
+  }, [todoList, dataVersion, statusFilter])
+
+  if (filteredTodoList.todos.length === 0) {
+    if (statusFilter === 'active') {
+      return <p>No active todos found.</p>
+    }
+
+    if (statusFilter === 'completed') {
+      return <p>No completed todos found.</p>
+    }
+
+    return <p>Add todo above to get started.</p>
+  }
+
+  return (
     <ul>
       {filteredTodoList.todos.map((todo) => (
-         <TodoListItem
+        <TodoListItem
           key={todo.id}
           todo={todo}
           onCompleteTodo={onCompleteTodo}
@@ -23,8 +51,7 @@ function TodoList({ todoList, onCompleteTodo, onUpdateTodo, dataVersion }) {
         />
       ))}
     </ul>
-  );
+  )
 }
 
-export default TodoList;
-
+export default TodoList
