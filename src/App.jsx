@@ -1,28 +1,52 @@
-import { useAuth } from './contexts/useAuth.js';
+
 import './App.css'
-import Header from './shared/Header.jsx';
-import TodosPage from './features/Todos/TodosPage.jsx';
-import Logon from './features/Logon.jsx';
+import { Routes, Route } from 'react-router'
+
+import Header from './shared/Header.jsx'
+
+import HomePage from './pages/HomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import AboutPage from './pages/AboutPage.jsx'
+import TodosPage from './pages/TodosPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+
+import RequireAuth from './components/RequireAuth.jsx'
 
 function App() {
-  const { token } = useAuth();
-  
+  return (
+    <div>
+      <Header />
 
-   return (
+      <Routes>
+        <Route path="/" element={<HomePage />} />
 
-        <div>
-           <Header/>
- 
-                {token ? (
-            <TodosPage />
-               ) : (
-             <Logon />
-)}
-        </div>
-   
+        <Route path="/about" element={<AboutPage />} />
+
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route
+          path="/todos"
+          element={
+            <RequireAuth>
+              <TodosPage />
+            </RequireAuth>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <RequireAuth>
+              <ProfilePage />
+            </RequireAuth>
+          }
+        />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
   )
-
-
 }
 
 export default App

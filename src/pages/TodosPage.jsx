@@ -1,16 +1,31 @@
 import { useEffect, useReducer } from 'react';
-import { useAuth } from '../../contexts/useAuth.js';
-import TodoForm from '../TodoForm.jsx';
-import TodoList from '../TodoList/TodoList.jsx';
-import SortBy from '../../shared/SortBy.jsx';
-import FilterInput from '../../shared/FilterInput.jsx';
-import useDebounce from '../../utils/useDebounce.js';
-import { todoReducer, initialTodoState, TODO_ACTIONS } from '../../reducers/todoReducer.js';
+import { useAuth } from '../contexts/useAuth.js';
+import TodoForm from '../features/TodoForm.jsx';
+import TodoList from '../features/TodoList/TodoList.jsx';
+import SortBy from '../shared/SortBy.jsx';
+import FilterInput from '../shared/FilterInput.jsx';
+import useDebounce from '../utils/useDebounce.js';
+import { todoReducer, initialTodoState, TODO_ACTIONS } from '../reducers/todoReducer.js';
+import { useSearchParams } from 'react-router' 
+import StatusFilter from '../shared/StatusFilter.jsx'
 
 function TodosPage() {
-  const { token } = useAuth();
-  const [state, dispatch] = useReducer(todoReducer, initialTodoState);
-  const {
+const [searchParams, setSearchParams] = useSearchParams()
+
+const statusFilter = searchParams.get('status') || 'all'
+const page = searchParams.get('page') || '0'
+const limit = searchParams.get('limit') || '5'
+const currentPage = Number(page)
+const pageLimit = Number(limit)
+
+ function changePage(newPage) {
+  const newParams = new URLSearchParams(searchParams)
+  newParams.set('page', String(newPage))
+  setSearchParams(newParams)
+}
+const { token } = useAuth();
+const [state, dispatch] = useReducer(todoReducer, initialTodoState);
+const {
     todoList,
     error,
     filterError,
@@ -20,7 +35,7 @@ function TodosPage() {
     filterTerm,
     dataVersion,
   } = state;
-
+  const hasNextPage = todoList.length === pageLimit;
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
  useEffect(() => {
@@ -29,8 +44,8 @@ function TodosPage() {
 
     try {
       const paramsObject = {
-        page: '0',
-        limit: '100',
+        page: String(currentPage + 1),
+        limit,
         sortBy,
         sortDirection,
       };
@@ -41,9 +56,10 @@ function TodosPage() {
 
       const params = new URLSearchParams(paramsObject);
 
-      const response = await fetch(`/api/tasks?${params}`, {
-        headers: {
-          'X-CSRF-TOKEN': token,
+      const response = await fetch(`/api/tasks?${params}&_=${Date.now()}`, {
+          cache: 'no-store',
+            headers: {
+            'X-CSRF-TOKEN': token,
         },
         credentials: 'include',
       });
@@ -84,7 +100,7 @@ function TodosPage() {
   if (token) {
     fetchTodos();
   }
-}, [token, sortBy, sortDirection, debouncedFilterTerm]);
+}, [token, page, limit, currentPage, debouncedFilterTerm, sortBy, sortDirection]);
   
 
 async function addTodo(todoTitle) {
@@ -267,7 +283,7 @@ async function updateTodo(editedTodo) {
     dispatch({ type: TODO_ACTIONS.SET_FILTER_TERM, payload: value })
   }
 />
-
+ <StatusFilter />
     <TodoForm onAddTodo={addTodo} />
 
 <TodoList
@@ -275,9 +291,29 @@ async function updateTodo(editedTodo) {
   onCompleteTodo={completeTodo}
   onUpdateTodo={updateTodo}
   dataVersion={dataVersion}
+  statusFilter={statusFilter}
 />
+<div>
+  <button
+    onClick={() => changePage(currentPage - 1)}
+    disabled={currentPage === 0}
+  >
+    Previous
+  </button>
+
+  <span> Page {currentPage + 1} </span>
+
+  <button
+    onClick={() => changePage(currentPage + 1)}
+    disabled={!hasNextPage}
+  >
+    Next
+  </button>
+</div>
+
       {/* We'll add the todo functions and components here next. */}
     </div>
+
   );
 }
 export default TodosPage;
