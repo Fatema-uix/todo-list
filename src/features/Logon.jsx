@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useAuth } from '../contexts/useAuth.js';
 
-function Logon({ onSetEmail, onSetToken }) {
+function Logon() {
+  const { login } = useAuth();
  const [email, setEmail] = useState('');
 const [password, setPassword] = useState('');
 const [authError, setAuthError] = useState('');
@@ -12,29 +14,18 @@ async function handleSubmit(event) {
   setAuthError('');
 
   try {
-    const response = await fetch('/api/users/logon', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      body: JSON.stringify({ email, password }),
-    });
+    const result = await login(email, password);
 
-    const data = await response.json();
-
-    if (response.status === 200 && data.email && data.csrfToken) {
-      onSetEmail(data.email);
-      onSetToken(data.csrfToken);
-    } else {
-      setAuthError(data.message || 'Unable to log in. Please try again.');
+    if (!result.success) {
+      setAuthError(result.error);
     }
-  } catch (error) {
+  } catch {
     setAuthError('Login failed. Please try again.');
   } finally {
     setIsLoggingOn(false);
   }
 }
+
     return (
     <div>
   {authError && <p role="alert">{authError}</p>}
