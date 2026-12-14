@@ -6,6 +6,7 @@ function TodoList({
   todoList,
   onCompleteTodo,
   onUpdateTodo,
+  onDeleteTodo, 
   dataVersion,
   statusFilter = 'all',
 }) {
@@ -30,24 +31,25 @@ function TodoList({
 
   if (filteredTodoList.todos.length === 0) {
     if (statusFilter === 'active') {
-      return <p>No active todos found.</p>
+      return <p className="todo-empty">No active todos found.</p>
     }
 
     if (statusFilter === 'completed') {
-      return <p>No completed todos found.</p>
+      return <p className="todo-empty">No completed todos found.</p>
     }
 
-    return <p>Add todo above to get started.</p>
+    return <p className="todo-empty">Add todo above to get started.</p>
   }
 
   return (
-    <ul>
+    <ul className="todo-list">
       {filteredTodoList.todos.map((todo) => (
         <TodoListItem
           key={todo.id}
           todo={todo}
           onCompleteTodo={onCompleteTodo}
           onUpdateTodo={onUpdateTodo}
+          onDeleteTodo={onDeleteTodo}
         />
       ))}
     </ul>

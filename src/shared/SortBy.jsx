@@ -1,7 +1,7 @@
 function SortBy({sortBy, sortDirection, onSortByChange, onSortDirectionChange}) {
     return (
 
-        <div>
+        <div className="sort-controls">
             <label htmlFor="sortBy">Sort By:</label>
             <select
                 id="sortBy"

@@ -26,7 +26,7 @@ function StatusFilter() {
   }
 
   return (
-    <div>
+    <div className="filter-control">
       <label htmlFor="status-filter">Filter by status:</label>
 
       <select

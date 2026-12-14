@@ -42,7 +42,7 @@ function LoginPage() {
   }
 
   return (
-    <div>
+   <main className="content-page login-page">
       <h1>Login</h1>
 
       {authError && <p role="alert">{authError}</p>}
@@ -70,7 +70,7 @@ function LoginPage() {
           {isLoggingOn ? 'Logging in...' : 'Log On'}
         </button>
       </form>
-    </div>
+    </main>
   )
 }
 

@@ -155,7 +155,11 @@ async function addTodo(todoTitle) {
 
 async function completeTodo(id) {
   const originalTodo = todoList.find((todo) => todo.id === id);
+
+  if (!originalTodo) return;
+
   const originalDataVersion = dataVersion;
+  const newIsCompleted = !originalTodo.isCompleted;
 
   dispatch({
     type: TODO_ACTIONS.COMPLETE_TODO,
@@ -171,12 +175,12 @@ async function completeTodo(id) {
       },
       credentials: 'include',
       body: JSON.stringify({
-        isCompleted: true,
+        isCompleted: newIsCompleted,
       }),
     });
 
     if (!response.ok) {
-      throw new Error('Failed to complete todo.');
+      throw new Error('Failed to update todo status.');
     }
 
     dispatch({
@@ -195,19 +199,22 @@ async function completeTodo(id) {
   }
 }
 
-async function updateTodo(editedTodo) {
+async function updateTodo(updatedTodo) {
   const originalTodo = todoList.find(
-    (todo) => todo.id === editedTodo.id
+    (todo) => todo.id === updatedTodo.id
   );
+
+  if (!originalTodo) return;
+
   const originalDataVersion = dataVersion;
 
   dispatch({
     type: TODO_ACTIONS.UPDATE_TODO,
-    payload: editedTodo,
+    payload: updatedTodo,
   });
 
   try {
-    const response = await fetch(`/api/tasks/${editedTodo.id}`, {
+    const response = await fetch(`/api/tasks/${updatedTodo.id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -215,8 +222,7 @@ async function updateTodo(editedTodo) {
       },
       credentials: 'include',
       body: JSON.stringify({
-        title: editedTodo.title,
-        isCompleted: editedTodo.isCompleted,
+        title: updatedTodo.title,
       }),
     });
 
@@ -231,7 +237,7 @@ async function updateTodo(editedTodo) {
     dispatch({
       type: TODO_ACTIONS.UPDATE_TODO_ERROR,
       payload: {
-        id: editedTodo.id,
+        id: updatedTodo.id,
         originalTodo,
         originalDataVersion,
         error: error.message,
@@ -239,9 +245,34 @@ async function updateTodo(editedTodo) {
     });
   }
 }
+ 
+async function deleteTodo(id) {
+  try {
+    const response = await fetch(`/api/tasks/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-TOKEN': token,
+      },
+      credentials: 'include',
+    });
 
+    if (!response.ok) {
+      throw new Error('Failed to delete todo.');
+    }
+
+    dispatch({
+      type: TODO_ACTIONS.DELETE_TODO,
+      payload: id,
+    });
+  } catch (error) {
+    dispatch({
+      type: TODO_ACTIONS.FETCH_ERROR,
+      payload: error.message,
+    });
+  }
+}
   return (
-    <div>
+     <main className="todos-page">
     {isTodoListLoading && <p>Loading todos...</p>}
       {error && (
        <div role="alert">
@@ -290,10 +321,11 @@ async function updateTodo(editedTodo) {
   todoList={todoList}
   onCompleteTodo={completeTodo}
   onUpdateTodo={updateTodo}
+  onDeleteTodo={deleteTodo}
   dataVersion={dataVersion}
   statusFilter={statusFilter}
 />
-<div>
+<div className="pagination">
   <button
     onClick={() => changePage(currentPage - 1)}
     disabled={currentPage === 0}
@@ -312,7 +344,7 @@ async function updateTodo(editedTodo) {
 </div>
 
       {/* We'll add the todo functions and components here next. */}
-    </div>
+    </main>
 
   );
 }

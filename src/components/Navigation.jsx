@@ -8,7 +8,6 @@ function Navigation() {
   const getLinkStyle = ({ isActive }) => ({
     fontWeight: isActive ? 'bold' : 'normal',
     textDecoration: isActive ? 'underline' : 'none',
-    marginRight: '15px',
   })
 
   return (

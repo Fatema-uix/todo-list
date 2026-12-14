@@ -21,6 +21,7 @@ export const TODO_ACTIONS = {
     COMPLETE_TODO_ERROR: 'COMPLETE_TODO_ERROR',
     UPDATE_TODO: 'UPDATE_TODO',
     UPDATE_TODO_ERROR: 'UPDATE_TODO_ERROR',
+    DELETE_TODO: 'DELETE_TODO',
     SET_SORT_BY: 'SET_SORT_BY',
     SET_SORT_DIRECTION: 'SET_SORT_DIRECTION',
     SET_FILTER_TERM: 'SET_FILTER_TERM',
@@ -79,13 +80,15 @@ export function todoReducer(state, action) {
             };
 
         case TODO_ACTIONS.COMPLETE_TODO:
-            return {
-                ...state,
-                todoList: state.todoList.map((todo) =>
-                    todo.id === action.payload.id ? { ...todo, isCompleted:true } : todo
-                ),
-                dataVersion: state.dataVersion + 1,
-            };
+              return {
+        ...state,
+        todoList: state.todoList.map((todo) =>
+            todo.id === action.payload.id
+                ? { ...todo, isCompleted: !todo.isCompleted }
+                : todo
+               ),
+               dataVersion: state.dataVersion + 1,
+           };
 
         case TODO_ACTIONS.UPDATE_TODO:
             return {
@@ -161,6 +164,16 @@ export function todoReducer(state, action) {
       dataVersion: action.payload.originalDataVersion,
      error: action.payload.error,
       };
+
+
+    case TODO_ACTIONS.DELETE_TODO:
+    return {
+        ...state,
+        todoList: state.todoList.filter(
+            (todo) => todo.id !== action.payload
+        ),
+        dataVersion: state.dataVersion + 1,
+    };
 
     default:
     throw new Error(`Unknown action type: ${action.type}`);
