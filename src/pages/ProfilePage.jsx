@@ -56,7 +56,7 @@ function ProfilePage() {
   }
 
   return (
-    <main>
+    <main className="content-page profile-page">
       <h1>My Profile</h1>
 
       <p>Email: {email}</p>

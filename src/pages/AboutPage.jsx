@@ -1,7 +1,7 @@
 
 function AboutPage() {
   return (
-    <main>
+    <main  className="content-page">
       <h1>About This Application</h1>
 
       <p>

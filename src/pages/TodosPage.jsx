@@ -241,7 +241,7 @@ async function updateTodo(editedTodo) {
 }
 
   return (
-    <div>
+     <main className="todos-page">
     {isTodoListLoading && <p>Loading todos...</p>}
       {error && (
        <div role="alert">
@@ -293,7 +293,7 @@ async function updateTodo(editedTodo) {
   dataVersion={dataVersion}
   statusFilter={statusFilter}
 />
-<div>
+<div className="pagination">
   <button
     onClick={() => changePage(currentPage - 1)}
     disabled={currentPage === 0}
@@ -312,7 +312,7 @@ async function updateTodo(editedTodo) {
 </div>
 
       {/* We'll add the todo functions and components here next. */}
-    </div>
+    </main>
 
   );
 }

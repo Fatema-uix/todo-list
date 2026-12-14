@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel.jsx';
-import { isValidTodoTitle } from '../../utils/todoValidation.js';
+import {
+  isValidTodoTitle,
+  MAX_TODO_LENGTH,
+} from '../../utils/todoValidation.js';
 function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
  const [isEditing, setIsEditing] = useState(false);
  const [workingTitle, setWorkingTitle] = useState(todo.title);
@@ -25,7 +28,7 @@ function handleEdit(event) {
   setIsEditing(false);
 }
  return (
-  <li>
+  <li className="todo-item">
     <form onSubmit={handleUpdate}>
       {isEditing ? (
         <>
@@ -34,6 +37,7 @@ function handleEdit(event) {
           onChange={handleEdit}
           elementId={`todoTitle${todo.id}`}
          labelText="Edit Todo"
+         maxLength={MAX_TODO_LENGTH}
 />
  <button type="button" onClick={handleCancel}>
     Cancel
