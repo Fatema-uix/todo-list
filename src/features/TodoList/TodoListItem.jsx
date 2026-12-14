@@ -4,7 +4,7 @@ import {
   isValidTodoTitle,
   MAX_TODO_LENGTH,
 } from '../../utils/todoValidation.js';
-function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
+function TodoListItem({ todo, onCompleteTodo, onUpdateTodo, onDeleteTodo }) {
  const [isEditing, setIsEditing] = useState(false);
  const [workingTitle, setWorkingTitle] = useState(todo.title);
   
@@ -62,6 +62,13 @@ function handleEdit(event) {
           <span onClick={() => setIsEditing(true)}>
             {todo.title}
           </span>
+
+          <button
+            type="button"
+           onClick={() => onDeleteTodo(todo.id)}
+          >
+          Delete
+         </button>
         </>
       )}
     </form>

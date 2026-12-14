@@ -4,7 +4,7 @@ A responsive Todo List application built with React and Vite. Users can manage d
 
 ## Features
 
-- Create, edit, and complete todo items.
+- Create, edit, complete, and delete todo items.
 - Validate todo titles and limit them to 100 characters.
 - Search todos by title.
 - Filter todos by status: all, active, and completed.
@@ -90,12 +90,18 @@ A responsive Todo List application built with React and Vite. Users can manage d
 
 ## Screenshots
 
-Screenshots of the desktop and mobile versions will be added here.
+### Desktop
+
+![Todo List desktop screenshot](screenshots/desktop.png)
+
+### Mobile
+
+![Todo List mobile screenshot](screenshots/mobile.png)
 
 ## License
 
-No license has been selected for this project yet.
+All rights reserved by the copyright holder.
 
 ## Contact
 
-Contact information will be added here.
+GitHub: [Fatema-uix](https://github.com/Fatema-uix/fatema-intro-26.3)

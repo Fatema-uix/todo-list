@@ -482,3 +482,11 @@ header nav a[aria-current="page"] {
   outline: 3px solid #91a4ff;
   outline-offset: 3px;
 }
+
+.todos-page .todo-form button,
+.pagination button,
+.todo-item button {
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
